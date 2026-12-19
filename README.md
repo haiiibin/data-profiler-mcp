@@ -35,7 +35,7 @@ Seven focused tools, all returning clean JSON:
 | `compare_datasets` | Diff two files: added/removed columns, dtype changes, row-count delta, and per-column null-rate and mean side by side. |
 | `correlation_matrix` | Correlations between numeric columns (Pearson / Spearman / Kendall): pairs ranked by strength, multicollinearity flags at \|r\| >= 0.9, and target-vs-rest ranking via `column`. |
 
-Supported formats: **CSV, TSV, Parquet, Excel (`.xlsx`/`.xls`), JSON and JSON Lines**. Large files are read up to a row cap and clearly flagged as sampled.
+Supported formats: **CSV, TSV, Parquet, Excel (`.xlsx`/`.xls`), JSON and JSON Lines**. The default profile covers up to 1,000,000 rows. If the file exceeds the cap, the result is flagged as sampled. CSV, TSV and Excel readers request one extra row to detect truncation. Parquet, JSON and JSON Lines files load into memory in full before the row limit is applied.
 
 No dataset at hand? [`examples/sample.csv`](examples/sample.csv) is a small sales export with deliberate quality issues (missing regions, a duplicate row, a constant column, whitespace padding) -- ask your assistant to *"profile examples/sample.csv"* and see what it flags.
 
@@ -161,7 +161,7 @@ Once connected, just talk to your assistant:
 
 ## How it works
 
-The server is built on the MCP Python SDK's [MCPServer](https://github.com/modelcontextprotocol/python-sdk) and reads files with pandas (plus pyarrow for Parquet and openpyxl for Excel). Every tool returns a plain, JSON-serializable dict, with NumPy scalars, `NaN`/`inf` and timestamps normalized so the output is safe to hand straight back to a model. Nothing is written to disk and no data leaves your machine.
+The server is built on the MCP Python SDK's [MCPServer](https://github.com/modelcontextprotocol/python-sdk) and reads files with pandas (plus pyarrow for Parquet and openpyxl for Excel). Every tool returns a plain, JSON-serializable dict, with NumPy scalars, `NaN`/`inf` and timestamps normalized so the output is safe to hand straight back to a model. The server reads local files and sends results to your MCP client. Your client settings determine which results are shared with a model provider.
 
 ---
 
