@@ -15,6 +15,10 @@
 
 Stop pasting `df.head()` and `df.info()` into chat. Ask your assistant *"profile `sales.csv`"* and it reads the file itself, then tells you what is in it, what is wrong with it, and how to load it more efficiently.
 
+**[Interactive demo · Clean the sample sales file →](https://haiiibin.github.io/writing/sales-cleanup/)**
+
+Try both fixes on 21 rows and see which total changes. Runs in the browser without an install.
+
 ![data-profiler-mcp demo: one prompt returns severity-ranked data-quality flags and a memory-saving dtype plan](docs/demo.gif)
 
 Works with **Claude Desktop**, **Claude Code**, **Cursor**, or any MCP-compatible client.
@@ -120,39 +124,77 @@ Once connected, just talk to your assistant:
 
 ### Example: `profile_dataset`
 
-```jsonc
+Selected fields returned for [`examples/sample.csv`](examples/sample.csv).
+
+```json
 {
-  "file": { "name": "sample.csv", "format": "csv", "size_human": "14.2 KB" },
-  "shape": { "rows": 201, "columns": 13, "sampled": false },
-  "memory_usage_human": "78.4 KB",
-  "missing_summary": { "total_missing_cells": 561, "pct_missing": 21.5, "columns_with_missing": 3 },
-  "duplicate_rows": { "count": 1, "pct": 0.5 },
-  "columns": [
-    {
-      "name": "price", "dtype": "float64", "inferred_type": "float",
-      "non_null": 201, "null": 0, "unique": 51,
-      "stats": { "min": 0.0, "max": 100000.0, "mean": 521.3, "median": 24.0 }
-    }
-  ],
+  "shape": {
+    "rows": 21,
+    "columns": 8,
+    "sampled": false
+  },
+  "missing_summary": {
+    "total_missing_cells": 22,
+    "pct_missing": 13.1,
+    "columns_with_missing": 2
+  },
+  "duplicate_rows": {
+    "count": 1,
+    "pct": 4.76
+  },
   "quality_flags": [
-    "[high] empty_col: Column is entirely empty (all values missing).",
-    "[warning] const: Column holds a single constant value; it carries no information.",
-    "[warning] numeric_text: Every value parses as a number but the column is stored as text."
+    "[warning] 1 duplicate rows (4.8% of the table).",
+    "[warning] order_date: Values parse as dates/timestamps but the column is stored as text.",
+    "[info] region: 1 values have leading or trailing whitespace.",
+    "[high] coupon: 85.7% of values are missing.",
+    "[warning] currency: Column holds a single constant value; it carries no information."
   ]
 }
 ```
 
 ### Example: `detect_quality_issues`
 
-```jsonc
+The same file returns five issues. The file path and shape are omitted below.
+
+```json
 {
-  "issue_count": 8,
-  "severity_counts": { "high": 2, "warning": 4, "info": 2 },
+  "issue_count": 5,
+  "severity_counts": {
+    "high": 1,
+    "warning": 3,
+    "info": 1
+  },
   "issues": [
-    { "column": "empty_col", "issue": "all_missing", "severity": "high",
-      "detail": "Column is entirely empty (all values missing)." },
-    { "column": "numeric_text", "issue": "numeric_stored_as_text", "severity": "warning",
-      "detail": "Every value parses as a number but the column is stored as text." }
+    {
+      "column": "coupon",
+      "issue": "high_missing",
+      "severity": "high",
+      "detail": "85.7% of values are missing."
+    },
+    {
+      "column": null,
+      "issue": "duplicate_rows",
+      "severity": "warning",
+      "detail": "1 duplicate rows (4.8% of the table)."
+    },
+    {
+      "column": "order_date",
+      "issue": "datetime_stored_as_text",
+      "severity": "warning",
+      "detail": "Values parse as dates/timestamps but the column is stored as text."
+    },
+    {
+      "column": "currency",
+      "issue": "constant_column",
+      "severity": "warning",
+      "detail": "Column holds a single constant value; it carries no information."
+    },
+    {
+      "column": "region",
+      "issue": "whitespace_padding",
+      "severity": "info",
+      "detail": "1 values have leading or trailing whitespace."
+    }
   ]
 }
 ```
