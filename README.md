@@ -15,9 +15,9 @@
 
 Stop pasting `df.head()` and `df.info()` into chat. Ask your assistant *"profile `sales.csv`"* and it reads the file itself, then tells you what is in it, what is wrong with it, and how to load it more efficiently.
 
-**[Interactive demo · Clean the sample sales file →](https://haiiibin.github.io/writing/sales-cleanup/)**
+**[Check your CSV or Excel file in the browser →](https://haiiibin.github.io/tools/csv-health-check/)**
 
-Try both fixes on 21 rows and see which total changes. Runs in the browser without an install.
+The companion checker runs locally in your tab with no install or file upload. [Try the 21-row sample](https://haiiibin.github.io/tools/csv-health-check/#sample) or [see why a duplicate added C$305 to sales](https://haiiibin.github.io/writing/sales-cleanup/).
 
 Built by [Allen Yu](https://haiiibin.github.io/).
 
