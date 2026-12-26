@@ -9,7 +9,7 @@
 [![Glama](https://glama.ai/mcp/servers/haiiibin/data-profiler-mcp/badges/score.svg)](https://glama.ai/mcp/servers/haiiibin/data-profiler-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.haiiibin%2Fdata--profiler--mcp-6d4aff)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.haiiibin/data-profiler-mcp&version=latest)
 [![Listed in awesome-mcp-servers](https://img.shields.io/badge/awesome--mcp--servers-listed-8A2BE2)](https://github.com/punkpeye/awesome-mcp-servers)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/haiiibin/data-profiler-mcp/blob/main/LICENSE)
 
 > An [MCP](https://modelcontextprotocol.io) server that lets an LLM understand any tabular data file: point it at a CSV, Parquet, Excel or JSON file and get schema, distributions, data-quality flags and dtype suggestions back as structured JSON.
 
@@ -19,7 +19,9 @@ Stop pasting `df.head()` and `df.info()` into chat. Ask your assistant *"profile
 
 Try both fixes on 21 rows and see which total changes. Runs in the browser without an install.
 
-![data-profiler-mcp demo: one prompt returns severity-ranked data-quality flags and a memory-saving dtype plan](docs/demo.gif)
+Built by [Allen Yu](https://haiiibin.github.io/).
+
+![data-profiler-mcp demo: one prompt returns severity-ranked data-quality flags and a memory-saving dtype plan](https://raw.githubusercontent.com/haiiibin/data-profiler-mcp/main/docs/demo.gif)
 
 Works with **Claude Desktop**, **Claude Code**, **Cursor**, or any MCP-compatible client.
 
@@ -41,7 +43,7 @@ Seven focused tools, all returning clean JSON:
 
 Supported formats: **CSV, TSV, Parquet, Excel (`.xlsx`/`.xls`), JSON and JSON Lines**. The default profile covers up to 1,000,000 rows. If the file exceeds the cap, the result is flagged as sampled. CSV, TSV and Excel readers request one extra row to detect truncation. Parquet, JSON and JSON Lines files load into memory in full before the row limit is applied.
 
-No dataset at hand? [`examples/sample.csv`](examples/sample.csv) is a small sales export with deliberate quality issues (missing regions, a duplicate row, a constant column, whitespace padding) -- ask your assistant to *"profile examples/sample.csv"* and see what it flags.
+No dataset at hand? [`examples/sample.csv`](https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv) is a small sales export with deliberate quality issues (missing regions, a duplicate row, a constant column, whitespace padding) -- ask your assistant to *"profile examples/sample.csv"* and see what it flags.
 
 ---
 
@@ -124,7 +126,7 @@ Once connected, just talk to your assistant:
 
 ### Example: `profile_dataset`
 
-Selected fields returned for [`examples/sample.csv`](examples/sample.csv).
+Selected fields returned for [`examples/sample.csv`](https://github.com/haiiibin/data-profiler-mcp/blob/main/examples/sample.csv).
 
 ```json
 {
@@ -219,4 +221,4 @@ uv run pytest
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/haiiibin/data-profiler-mcp/blob/main/LICENSE).

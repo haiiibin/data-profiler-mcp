@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "data-profiler-mcp"
-version = "0.4.0"
+version = "0.4.1"
 description = "MCP server that profiles tabular data files (CSV, TSV, Parquet, Excel, JSON): schema, distributions, data-quality flags, and dtype suggestions for LLM agents."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -51,6 +51,8 @@ dev = ["pytest>=8.0", "ruff>=0.5"]
 data-profiler-mcp = "data_profiler_mcp.server:main"
 
 [project.urls]
+"Interactive demo" = "https://haiiibin.github.io/writing/sales-cleanup/"
+"Author website" = "https://haiiibin.github.io/"
 Homepage = "https://github.com/haiiibin/data-profiler-mcp"
 Repository = "https://github.com/haiiibin/data-profiler-mcp"
 Issues = "https://github.com/haiiibin/data-profiler-mcp/issues"
